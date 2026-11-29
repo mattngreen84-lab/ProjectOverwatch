@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: project-overwatch
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true
