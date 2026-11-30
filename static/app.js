@@ -1,6 +1,6 @@
 const REFRESH_MS=10000, RADIUS_NM=250;
 const $=id=>document.getElementById(id);
-const map=L.map('map',{worldCopyJump:true,zoomControl:false}).setView([30,0],3);
+const map=L.map('map',{worldCopyJump:true,zoomControl:false}).setView([52.6,-2.1],6);
 L.control.zoom({position:'bottomright'}).addTo(map);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
 let markers=new Map(), aircraft=[], selected=null, filter='all', timer=null, lastFetch=0;
