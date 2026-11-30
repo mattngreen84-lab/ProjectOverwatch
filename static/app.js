@@ -2,7 +2,10 @@ const REFRESH_MS=10000, RADIUS_NM=250;
 const $=id=>document.getElementById(id);
 const map=L.map('map',{worldCopyJump:true,zoomControl:false}).setView([52.6,-2.1],6);
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+}).addTo(map);
 let markers=new Map(), aircraft=[], selected=null, filter='all', timer=null, lastFetch=0;
 const fmtAlt=a=>a==null?'—':typeof a==='number'?`${Math.round(a).toLocaleString()} ft`:String(a).toUpperCase();
 const ageText=a=>a==null?'AGE N/A':`${Math.round(a)}s`;
