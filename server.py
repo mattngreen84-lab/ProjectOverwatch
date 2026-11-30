@@ -21,7 +21,7 @@ def get_json(url):
 def normalize(data, source):
     # ADSBx/readsb-compatible aircraft response
     now = int(time.time())
-    aircraft = data.get("aircraft", []) if isinstance(data, dict) else []
+    aircraft = (data.get("aircraft") or data.get("ac") or []) if isinstance(data, dict) else []
     out = []
     for a in aircraft:
         lat, lon = a.get("lat"), a.get("lon")
